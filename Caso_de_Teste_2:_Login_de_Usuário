@@ -1,0 +1,17 @@
+Feature: Login de Usuário
+  Como um usuário cadastrado
+  Quero realizar login
+  Para acessar minha conta
+
+  Scenario: Login com credenciais válidas
+    Given que o usuário está cadastrado e confirmado
+    When o usuário insere o e-mail "joao@email.com" e a senha correta
+    And clica em "Entrar"
+    Then o sistema deve permitir o acesso
+    And redirecionar para a página inicial
+
+  Scenario: Login com senha incorreta
+    Given que o usuário está cadastrado
+    When o usuário insere o e-mail correto e uma senha incorreta
+    Then o sistema deve exibir a mensagem "Senha incorreta"
+    And não permitir o acesso
