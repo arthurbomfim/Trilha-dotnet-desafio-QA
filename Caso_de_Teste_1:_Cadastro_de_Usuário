@@ -1,0 +1,18 @@
+Feature: Cadastro de Usuário
+  Como um novo usuário
+  Quero me cadastrar no sistema
+  Para acessar as funcionalidades disponíveis
+
+  Scenario: Cadastro válido de usuário
+    Given que o usuário não está cadastrado
+    When o usuário preenche os campos de Nome, E-mail e Senha corretamente
+    And confirma a senha
+    And clica no botão "Cadastrar"
+    Then o sistema deve criar a conta do usuário
+    And enviar um e-mail de confirmação
+
+  Scenario: Cadastro com e-mail já existente
+    Given que o e-mail "joao@email.com" já está cadastrado
+    When o usuário tenta cadastrar com este e-mail
+    Then o sistema deve exibir a mensagem "E-mail já existe"
+    And não criar a conta do usuário
